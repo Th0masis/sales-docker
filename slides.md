@@ -47,11 +47,11 @@ class: ot-slide
 
 <!--
 [CLICK]
-Tady je základní rozdělení: **PLC drží řídicí cyklus**, zatímco data, databáze, integrace a diagnostika mají vlastní tempo a vlastní provozní potřeby.
+Tady je základní rozdělení: **PLC drží řídicí cyklus**, zatímco data, databáze, integrace a diagnostika mají vlastní tempo a vlastní provozní potřeby.  
 [CLICK]
-Na dalším stroji nebo v další lokalitě se pak často opakuje stejný problém: přibývají verze, aktualizace a ruční instalace. *Právě tady vzniká provozní napětí.*
+Na dalším stroji nebo v další lokalitě se pak často opakuje stejný problém: přibývají verze, aktualizace a ruční instalace. *Právě tady vzniká provozní napětí.*  
 [CLICK]
-Toto je otázka pro obchodní rozhovor: **patří služba ještě do řídicí aplikace, nebo už ji chceme provozovat samostatně vedle PLC?**
+Toto je otázka pro obchodní rozhovor: **patří služba ještě do řídicí aplikace, nebo už ji chceme provozovat samostatně vedle PLC?**  
 [CLICK]
 Když služba není součástí reálného řídicího cyklu, otevírá se prostor pro samostatné nasazení a údržbu. **Container není náhrada PLC.**
 -->
@@ -60,6 +60,7 @@ Když služba není součástí reálného řídicího cyklu, otevírá se prost
 layout: default
 class: dark-slide ot-slide
 ---
+
 <script setup>
 import { ref } from 'vue'
 
@@ -87,11 +88,11 @@ const buildFiles = {
 
 <!--
 [CLICK]
-Nejdřív vzniká *build*: aplikace, její závislosti a konfigurace se připraví jako jeden opakovatelný celek. Záložky jen ukazují typické soubory, které se do něj promítají.
+Nejdřív vzniká *build*: aplikace, její závislosti a konfigurace se připraví jako jeden opakovatelný celek. Záložky jen ukazují typické soubory, které se do něj promítají.  
 [CLICK]
-Výsledkem je **image** - verzovaný balíček služby. Konkrétní *tag*, například `service:1.4`, říká, kterou verzi chceme provozovat; registry ji umí předat na cílový hostitel.
+Výsledkem je **image** - verzovaný balíček služby. Konkrétní *tag*, například `service:1.4`, říká, kterou verzi chceme provozovat; registry ji umí předat na cílový hostitel.  
 [CLICK]
-Z image se přes *pull* a *run* stane **běžící container**. To je konkrétní instance služby, ne samotný balíček.
+Z image se přes *pull* a *run* stane **běžící container**. To je konkrétní instance služby, ne samotný balíček.  
 [CLICK]
 Zapamatujme si rozdíl: **image je balíček, container je běžící instance.** Přenositelnost znamená stejný běh v *kompatibilním prostředí*, ne na libovolném OS nebo CPU. Linux image potřebuje Linux kernel, Windows image Windows kernel; mezi platformami proto image není volně přenositelná. Konkrétní platformu vždy posoudí technický specialista.
 -->
@@ -103,21 +104,23 @@ class: ot-slide
 
 <div class="kicker">SLOVNÍK · PĚT POJMŮ</div>
 
-# Co přesně se v container řešení<br><span class="accent">buildí, spouští, propojuje a ukládá?</span>
-<div class="ot-semantic-grid"><section v-click="1"><span>IMAGE</span><strong>Verzovaný balíček</strong><p>Obsahuje aplikaci, závislosti a konfiguraci potřebnou pro běh.</p></section><section v-click="2"><span>CONTAINER</span><strong>Běžící instance</strong><p>Je spuštěná z konkrétní image a má vlastní životní cyklus.</p></section><section v-click="3"><span>RUNTIME</span><strong>Software pro běh</strong><p>Např. Docker Engine: běží na hostitelském OS a spravuje containery.</p></section><section v-click="4"><span>NETWORK</span><strong>Síť služeb</strong><p>Propojuje containery mezi sebou a s dalšími službami.</p></section><section v-click="5"><span>VOLUME</span><strong>Persistentní data</strong><p>Odděluje data služby od dočasného filesystemu containeru.</p></section></div>
-<div class="ot-definition" v-click="6"><strong>Praktická zkratka:</strong><span>image je recept; container je běžící služba; network ji propojuje; volume drží data.</span></div><div class="slide-id">04</div>
+# Z čeho se skládá <br><span class="accent">kontejnerové řešení?</span>
+<div class="ot-semantic-grid">
+<section v-click="1"><span>IMAGE</span><strong>Verzovaný balíček</strong><p>Obsahuje aplikaci, závislosti a konfiguraci potřebnou pro běh.</p></section><section v-click="2"><span>CONTAINER</span><strong>Běžící instance</strong><p>Je spuštěná z konkrétní image a má vlastní životní cyklus.</p></section><section v-click="3"><span>RUNTIME</span><strong>Software pro běh</strong><p>Např. Docker Engine: běží na hostitelském OS a spravuje containery.</p></section>
+<section v-click="4"><span>NETWORK</span><strong>Síť služeb</strong><p>Propojuje containery mezi sebou a s dalšími službami.</p></section><section v-click="5"><span>VOLUME</span><strong>Persistentní data</strong><p>Odděluje data služby od dočasného filesystemu containeru.</p></section>  
+</div><div class="ot-definition" v-click="6"><strong>Praktická zkratka:</strong><span>image je recept; container je běžící služba; network ji propojuje; volume drží data.</span></div><div class="slide-id">04</div>
 
 <!--
 [CLICK]
-**Image** je verzovaný balíček. Pro provoz potřebujeme vědět, kterou přesnou verzi služby chceme nasadit.
+**Image** je verzovaný balíček. Pro provoz potřebujeme vědět, kterou přesnou verzi služby chceme nasadit.  
 [CLICK]
-**Container** je běžící instance image. *Restart* nebo nahrazení instance nemění původní image.
+**Container** je běžící instance image. *Restart* nebo nahrazení instance nemění původní image.  
 [CLICK]
-**Runtime** je software, například Docker Engine, který běží na hostitelském OS a container vytvoří, spustí a spravuje. *Runtime není hostitelský OS.* Proto technické posouzení zahrnuje platformu, síť i odpovědnost za provoz.
+**Runtime** je software, například Docker Engine, který běží na hostitelském OS a container vytvoří, spustí a spravuje. *Runtime není hostitelský OS.* Proto technické posouzení zahrnuje platformu, síť i odpovědnost za provoz.  
 [CLICK]
-**Network** propojuje containery mezi sebou a s dalšími službami. Které služby spolu smějí komunikovat a kudy, je součástí návrhu sítě a bezpečnosti.
+**Network** propojuje containery mezi sebou a s dalšími službami. Které služby spolu smějí komunikovat a kudy, je součástí návrhu sítě a bezpečnosti.  
 [CLICK]
-**Volume** drží persistentní data. Databáze ani důležitá konfigurace nesmí záviset jen na dočasném filesystemu containeru.
+**Volume** drží persistentní data. Databáze ani důležitá konfigurace nesmí záviset jen na dočasném filesystemu containeru.  
 [CLICK]
 *Zkratka pro zapamatování:* image je recept, container je běžící služba, network ji propojuje a volume drží data. **Každá z těchto odpovědností má mít vlastníka.**
 -->
@@ -126,18 +129,20 @@ class: ot-slide
 layout: default
 class: ot-slide
 ---
+
 <div class="kicker">SROVNÁNÍ · PROVOZNÍ DRIFT</div>
 
 # Container snižuje rozdíly mezi<br><span class="accent">prostředími</span>
 <div class="ot-compare-layout"><div class="ot-compare"><section class="ot-compare-card manual" v-click="1"><div class="ot-card-label">STANDARDNÍ INSTALACE</div><div class="ot-flow"><b>aplikace</b><i>+</i><b>hostitel</b><i>+</i><b>ruční konfigurace</b></div><ul><li>jiné verze knihoven</li><li>jiné nastavení stroje</li><li>ruční update a opravy</li></ul><strong>Výsledek: drift prostředí</strong></section><section class="ot-compare-card packaged" v-click="2"><div class="ot-card-label">CONTAINER</div><div class="ot-flow"><b>image</b><i>→</i><b>runtime</b><i>→</i><b>stejná služba</b></div><ul><li>balíček se závislostmi</li><li>verze je označená</li><li>nasazení lze opakovat</li></ul><strong>Výsledek: méně ručních zásahů</strong></section></div><figure class="ot-compare-visual" v-click="3"><img src="/automated_orchestration_b04ac97bfc.png" alt="Ruční úkoly oproti automatizované orchestraci"></figure></div>
 <div class="ot-quote" v-click="4">Container snižuje počet ručních zásahů a pomáhá provozovat stejnou službu opakovatelně v kompatibilním prostředí.</div><div class="slide-id">05</div>
+
 <!--
 [CLICK]
-Při standardní instalaci se aplikace a její závislosti skládají na každém hostiteli znovu. *To je místo, kde vzniká drift prostředí.*
+Při standardní instalaci se aplikace a její závislosti skládají na každém hostiteli znovu. *To je místo, kde vzniká drift prostředí.*  
 [CLICK]
-U containeru je služba zabalená jako **jeden verzovaný artefakt** se svými závislostmi.
+U containeru je služba zabalená jako **jeden verzovaný artefakt** se svými závislostmi.  
 [CLICK]
-Obrázek ilustruje provozní změnu: méně ručního skládání, více opakovatelného nasazení. Neznamená to automaticky stejnou platformu nebo nulovou konfiguraci.
+Obrázek ilustruje provozní změnu: méně ručního skládání, více opakovatelného nasazení. Neznamená to automaticky stejnou platformu nebo nulovou konfiguraci.  
 [CLICK]
 Hodnota je **méně ručních zásahů a méně rozdílů mezi prostředími** - vždy jen v kompatibilním hostitelském prostředí.
 -->
@@ -154,9 +159,9 @@ class: dark-slide ot-slide
 
 <!--
 [CLICK]
-Podívejme se na vrstvy. U *virtuálního stroje* má každá instance vlastní *Guest OS* nad hypervizorem. To dává vyšší izolaci, ale také vyšší režii.
+Podívejme se na vrstvy. U *virtuálního stroje* má každá instance vlastní *Guest OS* nad hypervizorem. To dává vyšší izolaci, ale také vyšší režii.  
 [CLICK]
-U *containeru* jsou oddělené aplikace a knihovny, ale sdílejí *container engine* a hostitelský OS. **Izolujeme službu, ne celé prostředí.**
+U *containeru* jsou oddělené aplikace a knihovny, ale sdílejí *container engine* a hostitelský OS. **Izolujeme službu, ne celé prostředí.**  
 [CLICK]
 *Pauza.* Nejde o otázku „co je lepší“. Jde o to, **kterou vrstvu potřebujeme izolovat** a zda cílová platforma splňuje požadavky konkrétního provozu.
 -->
@@ -174,9 +179,9 @@ class: dark-slide ot-slide
 
 <!--
 [CLICK]
-Když potřebujeme oddělit celé prostředí nebo použít jiný *Guest OS*, dává smysl virtuální stroj. Cena za to je vyšší provozní režie.
+Když potřebujeme oddělit celé prostředí nebo použít jiný *Guest OS*, dává smysl virtuální stroj. Cena za to je vyšší provozní režie.  
 [CLICK]
-Když chceme samostatně provozovat konkrétní službu se závislostmi na kompatibilním hostiteli, je vhodnější container. **Jeho hlavní hodnotou je vlastní životní cyklus služby.**
+Když chceme samostatně provozovat konkrétní službu se závislostmi na kompatibilním hostiteli, je vhodnější container. **Jeho hlavní hodnotou je vlastní životní cyklus služby.**  
 [CLICK]
 *Pauza.* Provozní požadavky OT platí pro obě možnosti: *deterministický real-time*, safety, dostupnost, failover, síť a odpovědnost za provoz. **Technický specialista ověří konkrétní stroj a platformu.**
 -->
@@ -194,17 +199,17 @@ class: ot-slide
 
 <!--
 [CLICK]
-Začínáme *buildem*: ze zdrojů a konfigurace vznikne **verzovaná image**. Vlevo je krok, vpravo je jeho jednoduchá CLI ukázka.
+Začínáme *buildem*: ze zdrojů a konfigurace vznikne **verzovaná image**. Vlevo je krok, vpravo je jeho jednoduchá CLI ukázka.  
 [CLICK]
-Pak přichází *test*. Ještě před nasazením ověříme očekávané chování image. **Kdo test a přijetí verze vlastní?** To je podstatná obchodní i provozní otázka.
+Pak přichází *test*. Ještě před nasazením ověříme očekávané chování image. **Kdo test a přijetí verze vlastní?** To je podstatná obchodní i provozní otázka.  
 [CLICK]
-Ověřená image dostane konkrétní *tag* nebo *digest* a uloží se do registry. Vzniká **dohledatelný artefakt**, ne nepojmenovaný soubor na serveru.
+Ověřená image dostane konkrétní *tag* nebo *digest* a uloží se do registry. Vzniká **dohledatelný artefakt**, ne nepojmenovaný soubor na serveru.  
 [CLICK]
-Na cílovém hostiteli provedeme *pull*. Registry image distribuuje; *Docker daemon / Engine* pak spravuje běh containeru.
+Na cílovém hostiteli provedeme *pull*. Registry image distribuuje; *Docker daemon / Engine* pak spravuje běh containeru.  
 [CLICK]
-Krok *run* vytvoří běžící container. Přepínač `-p 8080:80` ukazuje, že publikovaný port je vědomé síťové rozhodnutí, ne automatická vlastnost služby.
+Krok *run* vytvoří běžící container. Přepínač `-p 8080:80` ukazuje, že publikovaný port je vědomé síťové rozhodnutí, ne automatická vlastnost služby.  
 [CLICK]
-Po spuštění službu sledujeme přes *logs* a *health check*. **„Běží“ ještě neznamená „je připravená“.**
+Po spuštění službu sledujeme přes *logs* a *health check*. **„Běží“ ještě neznamená „je připravená“.**  
 [CLICK]
 Aktualizace znamená ověřenou novou image, nahrazení běžící instance a nové ověření. *Image* se buildí a distribuuje; **container se spouští, sleduje a nahrazuje.**
 -->
@@ -227,17 +232,17 @@ class: dark-slide ot-slide
     volumes: [db-data:/var/lib/mysql]
 volumes:
   db-data:</code></pre><div class="ot-compose-explain"><section v-click="2"><span>SLUŽBY A SÍŤ</span><strong><code>app</code> komunikuje s <code>db</code> přes název služby.</strong><p>Port publikujeme jen tam, kde ho potřebuje hostitel nebo externí klient.</p></section><section v-click="3"><span>DATA</span><strong>Named volume drží data mimo container.</strong><p>Persistentní data vyžadují zálohu a ověřený postup obnovy.</p></section></div></div>
-<div class="ot-compose-commands" v-click="4"><code>docker compose up -d</code><code>docker compose ps</code><code>docker compose logs</code><code>docker compose down</code></div><div class="ot-compose-warning" v-click="5"><strong><code>depends_on</code> určuje pořadí startu, ne připravenost databáze.</strong><span>Compose usnadňuje lokální nebo edge stack na jednom hostiteli; není automaticky multi-site orchestrace ani vysoká dostupnost.</span></div><div class="slide-id">09</div>
+<div class="ot-compose-commands" v-click="4"> <code>docker compose up -d</code><code>docker compose ps</code><code>docker compose logs</code><code>docker compose down</code></div><div class="ot-compose-warning" v-click="5"><strong><code>depends_on</code> určuje pořadí startu, ne připravenost databáze.</strong><span>Compose usnadňuje lokální nebo edge stack na jednom hostiteli; není automaticky multi-site orchestrace ani vysoká dostupnost.</span></div><div class="slide-id">09</div>
 
 <!--
 [CLICK]
-*Docker Compose* popíše více služeb v jednom YAML souboru. **Není to další typ containeru**; je to deklarace menšího stacku na jednom hostiteli.
+*Docker Compose* popíše více služeb v jednom YAML souboru. **Není to další typ containeru**; je to deklarace menšího stacku na jednom hostiteli.  
 [CLICK]
-Služba `app` komunikuje s databází přes název `db`. Síť mezi službami je součást definice; port publikujeme jen tam, kde jej opravdu potřebuje hostitel nebo externí klient.
+Služba `app` komunikuje s databází přes název `db`. Síť mezi službami je součást definice; port publikujeme jen tam, kde jej opravdu potřebuje hostitel nebo externí klient.  
 [CLICK]
-Databázová data patří do *named volume*, ne jen do filesystemu běžícího containeru. **Záloha a obnova dat mají konkrétního vlastníka.**
+Databázová data patří do *named volume*, ne jen do filesystemu běžícího containeru. **Záloha a obnova dat mají konkrétního vlastníka.**  
 [CLICK]
-Tyto příkazy pokrývají běžný provoz stacku: spustit, ověřit stav, číst logy a řízeně ukončit. *Pozor:* `docker compose down -v` může odstranit named volumes, proto ho zde záměrně neukazujeme.
+Tyto příkazy pokrývají běžný provoz stacku: spustit, ověřit stav, číst logy a řízeně ukončit. *Pozor:* `docker compose down -v` může odstranit named volumes, proto ho zde záměrně neukazujeme.  
 [CLICK]
 `depends_on` určuje pořadí startu, **ne připravenost databáze**. Compose je vhodný pro lokální nebo edge stack na jednom hostiteli; multi-site, failover a centrální správa potřebují další provozní vrstvu.
 -->
@@ -253,13 +258,14 @@ class: dark-slide ot-slide
 <div class="ot-before-after" v-click="1"><section><span>DŘÍVE</span><strong>8 ručních instalací</strong><div class="ot-install-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>každý stroj trochu jiný</small></section><mdi-arrow-right /><section class="is-good"><span>S CONTAINEREM</span><strong>1 balíček, opakovaně nasazený</strong><div class="ot-package">IMAGE<br><small>verze 1.4</small></div><small>rychlejší rozjezd · samostatný update mimo PLC · opakovatelnost</small></section></div><div class="ot-benefit-grid" v-click="2"><div><b>01</b><strong>Rychlejší rozjezd</strong><small>doplňkové služby</small></div><div><b>02</b><strong>Update mimo PLC</strong><small>oddělený životní cyklus</small></div><div><b>03</b><strong>Stejné řešení</strong><small>další stroj nebo závod</small></div></div><div class="ot-disclaimer" v-click="3">Přínos vždy závisí na rozsahu a implementaci.</div><div class="slide-id">10</div>
 
 <div class="ot-qualification" v-click="4"><span>OTÁZKY PŘED DALŠÍM KROKEM</span><b>Kolikrát službu nasazujeme?</b><b>Jak ji budeme aktualizovat?</b><b>Je hostitel, síť a storage kompatibilní?</b><b>Kdo odpovídá za provoz?</b></div>
+
 <!--
 [CLICK]
-Vlevo je známá realita: ruční instalace a drobně rozdílné stroje. Vpravo je **jeden balíček služby**, který lze opakovaně nasadit.
+Vlevo je známá realita: ruční instalace a drobně rozdílné stroje. Vpravo je **jeden balíček služby**, který lze opakovaně nasadit.  
 [CLICK]
-Tři přínosy jsou praktické: rychlejší rozjezd doplňkové služby, aktualizace mimo PLC a stejné řešení pro další stroj nebo lokalitu.
+Tři přínosy jsou praktické: rychlejší rozjezd doplňkové služby, aktualizace mimo PLC a stejné řešení pro další stroj nebo lokalitu.  
 [CLICK]
-*Pauza.* To není univerzální slib úspory. **Přínos vždy závisí na rozsahu a implementaci.**
+*Pauza.* To není univerzální slib úspory. **Přínos vždy závisí na rozsahu a implementaci.**  
 [CLICK]
 Než půjdeme dál, položme čtyři otázky: kolikrát se služba nasazuje, jak se aktualizuje, zda je kompatibilní hostitel, síť a storage a **kdo odpovídá za provoz**. To je vstup pro technického specialistu.
 -->
@@ -276,9 +282,9 @@ class: ot-slide
 
 <!--
 [CLICK]
-Tohle je **interní příklad**, ne univerzální B&R reference. Pálicí plán měl dříve podobu velkých CSV struktur, které se při startu parsovaly v PLC.
+Tohle je **interní příklad**, ne univerzální B&R reference. Pálicí plán měl dříve podobu velkých CSV struktur, které se při startu parsovaly v PLC.  
 [CLICK]
-Přechod na *MariaDB* a samostatnou BR service oddělil data od řídicí části. Cíl je **přehlednější datový model a samostatná údržba**, ne tvrzení, že container sám vyřeší celý projekt.
+Přechod na *MariaDB* a samostatnou BR service oddělil data od řídicí části. Cíl je **přehlednější datový model a samostatná údržba**, ne tvrzení, že container sám vyřeší celý projekt.  
 [CLICK]
 Pro provoz je důležité *build once, deploy opakovaně*, konkrétní tag image a persistentní data. V tomto interním příkladu běží BR service na *Podmanu*; `latest` není deployment plán.
 -->
@@ -397,18 +403,20 @@ Při větším počtu služeb nebo lokalit přibývá orchestrace, monitoring, s
 layout: default
 class: ot-slide
 ---
+
 <div class="kicker">LIMITY · TECHNICKÉ POSOUZENÍ</div>
 
 # Container není náhrada PLC runtime ani<br><span class="accent">univerzální řešení</span>
 <div class="ot-limit-grid" v-click="1"><article><span>CO POTŘEBUJE?</span><strong>Runtime / Docker daemon<br>Hostitelský OS + kernel</strong></article><article><span>WINDOWS A LINUX</span><strong>Linux image: Linux kernel<br>Windows image: Windows kernel</strong></article><article><span>NA ČEM ZÁVISÍ?</span><strong>CPU architektura · paměť<br>výkon · storage · síť · speciální HW</strong></article><article class="warning"><span>CO Z TOHO NEPLYNE?</span><strong>Žádná garance real-time<br>safety, dostupnosti ani kritické automatizace</strong></article></div><div class="ot-yes-no" v-click="2"><div><span>ANO</span><b>data · integrace · reporting · dashboardy · přenosné služby · testovací prostředí</b></div><div><span>ZÁVISÍ</span><b>GUI a desktop · platforma · síť · odpovědnost</b></div><div class="no"><span>NE</span><b>real-time řízení · safety · primární I/O · kritická automatizace</b></div></div><div class="ot-specialist" v-click="3"><mdi-account-hard-hat-outline /><strong>Rozhodnutí patří technickému specialistovi.</strong><span>Ověřit runtime, hardware, síť, bezpečnost, aktualizace, odpovědnost a provoz; v praxi jde o image, síť, storage, restart policy, host OS a jasnou odpovědnost za provoz.</span></div><div class="slide-id">13</div>
 <div class="ot-compliance" v-click="4"><span>JEŠTĚ PŘED DEPLOYMENTEM</span><strong>Ověřit licence runtime, image a závislostí.</strong><b>Právní, security a provozní odpovědnost nejsou vlastnost containeru.</b></div>
+
 <!--
 [CLICK]
-Container není samostatný počítač. Potřebuje *runtime*, hostitelský OS a kernel. Linux image potřebuje Linux kernel, Windows image Windows kernel; přenositelnost tedy neznamená volný přesun mezi Windows a Linuxem. Zároveň závisí na CPU architektuře, paměti, storage, síti a případném speciálním hardwaru.
+Container není samostatný počítač. Potřebuje *runtime*, hostitelský OS a kernel. Linux image potřebuje Linux kernel, Windows image Windows kernel; přenositelnost tedy neznamená volný přesun mezi Windows a Linuxem. Zároveň závisí na CPU architektuře, paměti, storage, síti a případném speciálním hardwaru.  
 [CLICK]
-Tady je hranice použití: **ano** pro data a integraci; **záleží** na platformě, síti a odpovědnosti; **ne** pro real-time řízení, safety, primární I/O a kritickou automatizaci. Limity CPU a paměti nejsou garancí těchto vlastností.
+Tady je hranice použití: **ano** pro data a integraci; **záleží** na platformě, síti a odpovědnosti; **ne** pro real-time řízení, safety, primární I/O a kritickou automatizaci. Limity CPU a paměti nejsou garancí těchto vlastností.  
 [CLICK]
-*Pauza.* Rozhodnutí patří technickému specialistovi: ověří runtime, hardware, síť, bezpečnost, aktualizace a **vlastníka provozu**.
+*Pauza.* Rozhodnutí patří technickému specialistovi: ověří runtime, hardware, síť, bezpečnost, aktualizace a **vlastníka provozu**.  
 [CLICK]
 Ještě před deploymentem je nutné ověřit licence runtime, image a závislostí. Právní, security i provozní odpovědnost **nejsou vlastnost containeru**.
 -->
@@ -417,15 +425,17 @@ Ještě před deploymentem je nutné ověřit licence runtime, image a závislos
 layout: default
 class: dark-slide ot-slide ot-takeaway-slide
 ---
+
 <div class="kicker">SHRNUTÍ · PRAKTICKÁ ZKRATKA</div>
 
 # Container je vhodný, když chcete službu<br><span class="accent">provozovat odděleně od PLC</span>
 <div class="ot-takeaway-grid" v-click="1"><div><mdi-vector-link /><strong>Oddělení</strong><span>vlastní životní cyklus</span></div><div><mdi-update /><strong>Update</strong><span>mimo řídicí aplikaci</span></div><div><mdi-content-copy /><strong>Opakovatelnost</strong><span>stejný balíček znovu</span></div><div><mdi-shield-check-outline /><strong>Stabilita</strong><span>méně driftu prostředí</span></div></div><div class="ot-final-line" v-click="2"><span>PLC</span><b>řídí stroj</b><i>+</i><span>CONTAINER</span><b>provozuje služby okolo PLC</b></div><div class="ot-final-question" v-click="3">Pokud služba nepatří do reálného řídicího cyklu, může být container vhodná cesta.</div><div class="slide-id">14</div>
+
 <!--
 [CLICK]
-Na závěr si vezměme čtyři hodnoty: **oddělení služby, samostatný update, opakovatelnost a méně driftu prostředí.**
+Na závěr si vezměme čtyři hodnoty: **oddělení služby, samostatný update, opakovatelnost a méně driftu prostředí.**  
 [CLICK]
-*Pauza.* Hlavní věta decku: **PLC řídí stroj. Container provozuje služby okolo PLC.**
+*Pauza.* Hlavní věta decku: **PLC řídí stroj. Container provozuje služby okolo PLC.**  
 [CLICK]
 Když služba nepatří do reálného řídicího cyklu, může být container správná cesta. Další krok je **technické posouzení platformy, bezpečnosti, sítě a provozního modelu.**
 -->
